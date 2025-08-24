@@ -1,0 +1,2 @@
+# LSM6DSO_Gyroscope
+All_the_code_related_to_the_Gyroscope
