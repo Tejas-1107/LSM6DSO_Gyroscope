@@ -1,0 +1,17 @@
+#include "LSM6DSO.h"
+
+LSM6DSO_t LSM6DSO;
+
+void LSM6DSO_WHO_AM_I_REGISTER(void)
+{
+	LSM6DSO_READ_REGISTER(LSM6DSO_WHO_AM_I_REGISTER_ADDDRESS,&LSM6DSO.who_am_i);
+}
+
+void LSM6DSO_READ_REGISTER(uint8_t address,uint8_t *data)
+{
+	uint8_t txdata = address;
+	
+	HAL_I2C_Master_Transmit(&hi2c3,LSM6DSO_I2C_SLAVE_ADDRESS_WRITE,&txdata,1,HAL_MAX_DELAY);
+	
+	HAL_I2C_Master_Receive(&hi2c3,LSM6DSO_I2C_SLAVE_ADDRESS_READ,data,1,HAL_MAX_DELAY);
+}
